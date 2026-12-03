@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CLICKMARKET, productos innovadores para la vida cotidiana.">
+    <title>CLICKMARKET | Tienda online</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <!-- 1. ENCABEZADO PRINCIPAL -->
+    <header class="header">
+        <div class="header__principal">
+            <a href="#inicio" class="header__logo">
+                <span class="header__marca">CLICKMARKET</span>
+                <small>Productos innovadores para la vida cotidiana</small>
+            </a>
+
+            <form id="form-busqueda" class="header__buscador" role="search">
+                <label for="buscar" class="visually-hidden">Buscar productos</label>
+                <input type="search" id="buscar" name="buscar" placeholder="Buscar productos..." autocomplete="off">
+                <button type="submit">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    Buscar
+                </button>
+            </form>
+
+            <div class="header__acciones">
+                <a href="#favoritos" class="header__accion">
+                    <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                    <span>Favoritos</span>
+                </a>
+                <a href="#carrito" class="header__carrito">
+                    <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                    <span>Carrito</span>
+                    <span id="contador-carrito">0</span>
+                </a>
+            </div>
+        </div>
+
+        <nav class="header__nav" aria-label="Navegación principal">
+            <a href="#inicio">Inicio</a>
+            <a href="#catalogo">Productos</a>
+            <a href="#categorias">Categorías</a>
+            <a href="#ofertas">Ofertas</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- 2. CONTENIDO PRINCIPAL -->
+    <main>
+
+        <!-- 3. BANNER PRINCIPAL -->
+        <section class="hero" id="inicio">
+            <div class="hero__contenido">
+                <p class="hero__etiqueta">Bienvenido a CLICKMARKET</p>
+                <h1>Descubre algo nuevo cada día</h1>
+                <p class="hero__descripcion">
+                    Encuentra productos innovadores, prácticos y funcionales
+                    que hacen tu vida cotidiana más sencilla.
+                </p>
+                <a href="#catalogo" class="hero__boton">Explorar productos</a>
+            </div>
+            <div class="hero__imagen">
+                <img src="img/baner.png" alt="Productos innovadores de CLICKMARKET" fetchpriority="high">
+            </div>
+        </section>
+
+        <!-- 4. CATEGORÍAS -->
+        <section class="categorias" id="categorias">
+            <h2 class="seccion__titulo">Explora nuestras categorías</h2>
+            <p class="seccion__descripcion">Encuentra productos según tus necesidades.</p>
+
+            <div class="categorias__contenedor">
+                <button type="button" class="categorias__item" data-categoria="hogar">
+                    <i class="fa-solid fa-house" aria-hidden="true"></i>
+                    <span>Hogar</span>
+                </button>
+                <button type="button" class="categorias__item" data-categoria="organizacion">
+                    <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+                    <span>Organización</span>
+                </button>
+                <button type="button" class="categorias__item" data-categoria="accesorios">
+                    <i class="fa-solid fa-headphones" aria-hidden="true"></i>
+                    <span>Accesorios</span>
+                </button>
+                <button type="button" class="categorias__item" data-categoria="viaje">
+                    <i class="fa-solid fa-suitcase-rolling" aria-hidden="true"></i>
+                    <span>Viaje</span>
+                </button>
+                <a href="#ofertas" class="categorias__item">
+                    <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                    <span>Ofertas</span>
+                </a>
+                <button type="button" class="categorias__item" data-categoria="todos">
+                    <i class="fa-solid fa-border-all" aria-hidden="true"></i>
+                    <span>Ver todos</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. PRODUCTOS DESTACADOS -->
+        <section class="productos" id="productos">
+            <h2 class="seccion__titulo">Productos destacados</h2>
+            <p class="seccion__descripcion">Descubre nuestra selección de productos.</p>
+
+            <div class="productos__contenedor">
+                <article class="producto" data-id="1" data-nombre="Mini licuadora portátil" data-precio="69.90"
+                    data-categoria="hogar">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/mini licuadora.jpg" alt="Mini licuadora portátil" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Hogar</span>
+                        <h3 class="producto__nombre">Mini licuadora portátil</h3>
+                        <p class="producto__descripcion">Práctica y fácil de transportar.</p>
+                        <p class="producto__precio">S/ 69.90</p>
+                        <button type="button" class="producto__boton">Agregar al carrito</button>
+                    </div>
+                </article>
+
+                <article class="producto" data-id="2" data-nombre="Lámpara LED de escritorio" data-precio="49.90"
+                    data-categoria="hogar">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/Lampara led.jpg" alt="Lámpara LED de escritorio" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Hogar</span>
+                        <h3 class="producto__nombre">Lámpara LED de escritorio</h3>
+                        <p class="producto__descripcion">Iluminación para tu espacio de trabajo.</p>
+                        <p class="producto__precio">S/ 49.90</p>
+                        <button type="button" class="producto__boton">Agregar al carrito</button>
+                    </div>
+                </article>
+
+                <article class="producto" data-id="3" data-nombre="Botella térmica" data-precio="39.90"
+                    data-categoria="accesorios">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/Botella termica.jpg" alt="Botella térmica" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Accesorios</span>
+                        <h3 class="producto__nombre">Botella térmica</h3>
+                        <p class="producto__descripcion">Ideal para llevar tus bebidas.</p>
+                        <p class="producto__precio">S/ 39.90</p>
+                        <button type="button" class="producto__boton">Agregar al carrito</button>
+                    </div>
+                </article>
+
+                <article class="producto" data-id="4" data-nombre="Organizador multifuncional" data-precio="34.90"
+                    data-categoria="organizacion">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/Organizador.jpg" alt="Organizador multifuncional" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Organización</span>
+                        <h3 class="producto__nombre">Organizador multifuncional</h3>
+                        <p class="producto__descripcion">Mantén tus objetos ordenados.</p>
+                        <p class="producto__precio">S/ 34.90</p>
+                        <button type="button" class="producto__boton">Agregar al carrito</button>
+                    </div>
+                </article>
+
+                <article class="producto" data-id="5" data-nombre="Organizador de viaje" data-precio="44.90"
+                    data-categoria="viaje">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/Organizador de viaje.jpg" alt="Organizador de viaje" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Viaje</span>
+                        <h3 class="producto__nombre">Organizador de viaje</h3>
+                        <p class="producto__descripcion">Organiza mejor tu equipaje.</p>
+                        <p class="producto__precio">S/ 44.90</p>
+                        <button type="button" class="producto__boton">Agregar al carrito</button>
+                    </div>
+                </article>
+
+                <article class="producto" data-id="6" data-nombre="Ventilador portátil" data-precio="29.90"
+                    data-categoria="accesorios">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/Ventilador portatil.jpg" alt="Ventilador portátil" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Accesorios</span>
+                        <h3 class="producto__nombre">Ventilador portátil</h3>
+                        <p class="producto__descripcion">Compacto y fácil de transportar.</p>
+                        <p class="producto__precio">S/ 29.90</p>
+                        <button type="button" class="producto__boton">Agregar al carrito</button>
+                    </div>
+                </article>
+            </div>
+
+            <div class="productos__acciones">
+                <a href="#catalogo" class="productos__ver-todos">
+                    Ver catálogo completo
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- 6. CATÁLOGO COMPLETO -->
+        <section class="catalogo" id="catalogo">
+            <div class="catalogo__encabezado">
+                <div>
+                    <h2 class="seccion__titulo">Catálogo de productos</h2>
+                    <p class="seccion__descripcion">Explora todos nuestros productos y encuentra lo que necesitas.</p>
+                </div>
+                <p class="catalogo__contador" id="contador-productos">12 productos disponibles</p>
+            </div>
+
+            <div id="catalogo-productos" class="productos__contenedor">
+
+                <!-- HOGAR -->
+                <article class="producto" data-id="1" data-nombre="Mini licuadora portátil" data-precio="69.90"
+                    data-categoria="hogar">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/mini licuadora.jpg" alt="Mini licuadora portátil" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Hogar</span>
+                        <h3 class="producto__nombre">Mini licuadora portátil</h3>
+                        <p class="producto__descripcion" hidden>Práctica y fácil de transportar.</p>
+                        <p class="producto__precio">S/ 69.90</p>
+                        <div class="producto__acciones">
+                            <button type="button" class="producto__favorito"
+                                aria-label="Agregar mini licuadora a favoritos" aria-pressed="false">
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="producto__detalle" aria-expanded="false">Ver detalles</button>
+                            <button type="button" class="producto__boton">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto" data-id="2" data-nombre="Lámpara LED de escritorio" data-precio="49.90"
+                    data-categoria="hogar">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/Lampara led.jpg" alt="Lámpara LED de escritorio" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Hogar</span>
+                        <h3 class="producto__nombre">Lámpara LED de escritorio</h3>
+                        <p class="producto__descripcion" hidden>Iluminación para tu espacio de trabajo.</p>
+                        <p class="producto__precio">S/ 49.90</p>
+                        <div class="producto__acciones">
+                            <button type="button" class="producto__favorito" aria-label="Agregar lámpara a favoritos"
+                                aria-pressed="false">
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="producto__detalle" aria-expanded="false">Ver detalles</button>
+                            <button type="button" class="producto__boton">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto" data-id="7" data-nombre="Difusor de aromas" data-precio="59.90"
+                    data-categoria="hogar">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/difusor de aromas.jpg" alt="Difusor de aromas" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Hogar</span>
+                        <h3 class="producto__nombre">Difusor de aromas</h3>
+                        <p class="producto__descripcion" hidden>Aromatiza tus espacios favoritos.</p>
+                        <p class="producto__precio">S/ 59.90</p>
+                        <div class="producto__acciones">
+                            <button type="button" class="producto__favorito" aria-label="Agregar difusor a favoritos"
+                                aria-pressed="false">
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="producto__detalle" aria-expanded="false">Ver detalles</button>
+                            <button type="button" class="producto__boton">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ORGANIZACIÓN -->
+                <article class="producto" data-id="4" data-nombre="Organizador multifuncional" data-precio="34.90"
+                    data-categoria="organizacion">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/Organizador.jpg" alt="Organizador multifuncional" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Organización</span>
+                        <h3 class="producto__nombre">Organizador multifuncional</h3>
+                        <p class="producto__descripcion" hidden>Mantén tus objetos ordenados.</p>
+                        <p class="producto__precio">S/ 34.90</p>
+                        <div class="producto__acciones">
+                            <button type="button" class="producto__favorito"
+                                aria-label="Agregar organizador a favoritos" aria-pressed="false">
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="producto__detalle" aria-expanded="false">Ver detalles</button>
+                            <button type="button" class="producto__boton">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto" data-id="11" data-nombre="Organizador de cables" data-precio="19.90"
+                    data-categoria="organizacion">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/organizador de cables.jpg" alt="Organizador de cables" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Organización</span>
+                        <h3 class="producto__nombre">Organizador de cables</h3>
+                        <p class="producto__descripcion" hidden>Evita enredos y ordena tus cables.</p>
+                        <p class="producto__precio">S/ 19.90</p>
+                        <div class="producto__acciones">
+                            <button type="button" class="producto__favorito"
+                                aria-label="Agregar organizador de cables a favoritos" aria-pressed="false">
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="producto__detalle" aria-expanded="false">Ver detalles</button>
+                            <button type="button" class="producto__boton">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto" data-id="13" data-nombre="Caja organizadora" data-precio="29.90"
+                    data-categoria="organizacion">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/caja organizadora.jpg" alt="Caja organizadora" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Organización</span>
+                        <h3 class="producto__nombre">Caja organizadora</h3>
+                        <p class="producto__descripcion" hidden>Almacena objetos pequeños.</p>
+                        <p class="producto__precio">S/ 29.90</p>
+                        <div class="producto__acciones">
+                            <button type="button" class="producto__favorito"
+                                aria-label="Agregar caja organizadora a favoritos" aria-pressed="false">
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="producto__detalle" aria-expanded="false">Ver detalles</button>
+                            <button type="button" class="producto__boton">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ACCESORIOS -->
+                <article class="producto" data-id="3" data-nombre="Botella térmica" data-precio="39.90"
+                    data-categoria="accesorios">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/Botella termica.jpg" alt="Botella térmica" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Accesorios</span>
+                        <h3 class="producto__nombre">Botella térmica</h3>
+                        <p class="producto__descripcion" hidden>Ideal para llevar tus bebidas.</p>
+                        <p class="producto__precio">S/ 39.90</p>
+                        <div class="producto__acciones">
+                            <button type="button" class="producto__favorito" aria-label="Agregar botella a favoritos"
+                                aria-pressed="false">
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="producto__detalle" aria-expanded="false">Ver detalles</button>
+                            <button type="button" class="producto__boton">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto" data-id="6" data-nombre="Ventilador portátil" data-precio="29.90"
+                    data-categoria="accesorios">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/Ventilador portatil.jpg" alt="Ventilador portátil" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Accesorios</span>
+                        <h3 class="producto__nombre">Ventilador portátil</h3>
+                        <p class="producto__descripcion" hidden>Compacto y fácil de transportar.</p>
+                        <p class="producto__precio">S/ 29.90</p>
+                        <div class="producto__acciones">
+                            <button type="button" class="producto__favorito" aria-label="Agregar ventilador a favoritos"
+                                aria-pressed="false">
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="producto__detalle" aria-expanded="false">Ver detalles</button>
+                            <button type="button" class="producto__boton">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto" data-id="16" data-nombre="Audífonos inalámbricos" data-precio="79.90"
+                    data-categoria="accesorios">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/audifonos inalambricos.jpg" alt="Audífonos inalámbricos" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Accesorios</span>
+                        <h3 class="producto__nombre">Audífonos inalámbricos</h3>
+                        <p class="producto__descripcion" hidden>Escucha música sin cables.</p>
+                        <p class="producto__precio">S/ 79.90</p>
+                        <div class="producto__acciones">
+                            <button type="button" class="producto__favorito" aria-label="Agregar audífonos a favoritos"
+                                aria-pressed="false">
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="producto__detalle" aria-expanded="false">Ver detalles</button>
+                            <button type="button" class="producto__boton">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- VIAJE -->
+                <article class="producto" data-id="5" data-nombre="Organizador de viaje" data-precio="44.90"
+                    data-categoria="viaje">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/Organizador de viaje.jpg" alt="Organizador de viaje" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Viaje</span>
+                        <h3 class="producto__nombre">Organizador de viaje</h3>
+                        <p class="producto__descripcion" hidden>Organiza mejor tu equipaje.</p>
+                        <p class="producto__precio">S/ 44.90</p>
+                        <div class="producto__acciones">
+                            <button type="button" class="producto__favorito"
+                                aria-label="Agregar organizador de viaje a favoritos" aria-pressed="false">
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="producto__detalle" aria-expanded="false">Ver detalles</button>
+                            <button type="button" class="producto__boton">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto" data-id="20" data-nombre="Almohada de viaje" data-precio="35.90"
+                    data-categoria="viaje">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/almohada de viaje.jpg" alt="Almohada de viaje" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Viaje</span>
+                        <h3 class="producto__nombre">Almohada de viaje</h3>
+                        <p class="producto__descripcion" hidden>Mayor comodidad durante tus viajes.</p>
+                        <p class="producto__precio">S/ 35.90</p>
+                        <div class="producto__acciones">
+                            <button type="button" class="producto__favorito" aria-label="Agregar almohada a favoritos"
+                                aria-pressed="false">
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="producto__detalle" aria-expanded="false">Ver detalles</button>
+                            <button type="button" class="producto__boton">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto" data-id="23" data-nombre="Mochila plegable" data-precio="49.90"
+                    data-categoria="viaje">
+                    <div class="producto__imagen-contenedor">
+                        <img src="img/machila plegable.jpg" alt="Mochila plegable" class="producto__imagen"
+                            loading="lazy">
+                    </div>
+                    <div class="producto__informacion">
+                        <span class="producto__categoria">Viaje</span>
+                        <h3 class="producto__nombre">Mochila plegable</h3>
+                        <p class="producto__descripcion" hidden>Ligera y fácil de guardar.</p>
+                        <p class="producto__precio">S/ 49.90</p>
+                        <div class="producto__acciones">
+                            <button type="button" class="producto__favorito" aria-label="Agregar mochila a favoritos"
+                                aria-pressed="false">
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="producto__detalle" aria-expanded="false">Ver detalles</button>
+                            <button type="button" class="producto__boton">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div id="catalogo-vacio" class="catalogo__vacio" hidden>
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <h3>No encontramos productos</h3>
+                <p>Prueba con otra búsqueda o categoría.</p>
+            </div>
+        </section>
+
+        <!-- 7. FAVORITOS -->
+        <section class="favoritos" id="favoritos">
+            <h2 class="seccion__titulo">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                Mis productos favoritos
+            </h2>
+            <p class="seccion__descripcion">Guarda los productos que te interesan para encontrarlos fácilmente.</p>
+
+            <div id="lista-favoritos" class="productos__contenedor"></div>
+
+            <div id="favoritos-vacio" class="favoritos__vacio">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                <h3>Todavía no tienes favoritos</h3>
+                <p>Explora el catálogo y guarda los productos que más te gusten.</p>
+                <a href="#catalogo" class="favoritos__explorar">Explorar productos</a>
+            </div>
+        </section>
+
+        <!-- 8. BENEFICIOS -->
+        <section class="beneficios" aria-label="Beneficios de CLICKMARKET">
+            <div class="beneficios__item">
+                <h3>
+                    <i class="fa-solid fa-truck" aria-hidden="true"></i>
+                    Envíos a tu zona
+                </h3>
+                <p>Consulta el costo según tu ubicación.</p>
+            </div>
+            <div class="beneficios__item">
+                <h3>
+                    <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                    Proceso sencillo
+                </h3>
+                <p>Agrega productos y revisa tu carrito.</p>
+            </div>
+            <div class="beneficios__item">
+                <h3>
+                    <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                    Atención al cliente
+                </h3>
+                <p>Canales de atención próximamente.</p>
+            </div>
+            <div class="beneficios__item">
+                <h3>
+                    <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+                    Productos prácticos
+                </h3>
+                <p>Artículos para la vida cotidiana.</p>
+            </div>
+        </section>
+
+        <!-- 9. OFERTAS -->
+        <section class="ofertas" id="ofertas">
+            <h2 class="seccion__titulo">Ofertas especiales</h2>
+            <p>Próximamente encontrarás promociones y descuentos en productos seleccionados.</p>
+        </section>
+
+        <!-- 10. CARRITO DE COMPRAS -->
+        <section class="carrito" id="carrito">
+            <h2 class="seccion__titulo">Mi carrito de compras</h2>
+
+            <div id="lista-carrito" aria-live="polite">
+                <p>Tu carrito está vacío.</p>
+            </div>
+
+            <div class="carrito__resumen">
+                <p>Subtotal: <strong><span id="subtotal">S/ 0.00</span></strong></p>
+                <a href="#envio" class="carrito__boton">Cotizar envío</a>
+            </div>
+        </section>
+
+        <!-- 11. COTIZADOR DE ENVÍO -->
+        <section class="envio" id="envio">
+            <h2 class="seccion__titulo">Calcula tu envío</h2>
+
+            <form id="form-envio">
+                <fieldset class="envio__opciones">
+                    <legend>Selecciona tu zona de entrega</legend>
+                    <label>
+                        <input type="radio" name="zona" value="local" required>
+                        Zona local — S/ 5.00
+                    </label>
+                    <label>
+                        <input type="radio" name="zona" value="cercana">
+                        Zona cercana — S/ 10.00
+                    </label>
+                    <label>
+                        <input type="radio" name="zona" value="provincia">
+                        Provincia — S/ 15.00
+                    </label>
+                </fieldset>
+                <button type="submit" class="envio__boton">Calcular envío</button>
+            </form>
+
+            <div class="envio__resumen" aria-live="polite">
+                <p>Costo de envío: <strong><span id="costo-envio">S/ 0.00</span></strong></p>
+                <p>Total: <strong><span id="total-pedido">S/ 0.00</span></strong></p>
+            </div>
+        </section>
+
+        <!-- 12. NOSOTROS -->
+        <section class="nosotros" id="nosotros">
+            <h2 class="seccion__titulo">Sobre nosotros</h2>
+            <p>
+                CLICKMARKET es una tienda online dedicada a ofrecer productos
+                prácticos, innovadores y funcionales para la vida cotidiana.
+            </p>
+            <p>
+                Nuestro objetivo es facilitar las compras de nuestros clientes
+                mediante una plataforma sencilla, organizada y accesible.
+            </p>
+        </section>
+    </main>
+
+    <!-- 13. PIE DE PÁGINA -->
+    <footer class="footer" id="contacto">
+        <div class="footer__contenido">
+            <div class="footer__columna">
+                <h3>CLICKMARKET</h3>
+                <p>Productos innovadores para la vida cotidiana.</p>
+            </div>
+            <div class="footer__columna">
+                <h3>Enlaces rápidos</h3>
+                <a href="#inicio">Inicio</a>
+                <a href="#catalogo">Productos</a>
+                <a href="#categorias">Categorías</a>
+                <a href="#ofertas">Ofertas</a>
+            </div>
+            <div class="footer__columna">
+                <h3>Atención al cliente</h3>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#carrito">Mi carrito</a>
+                <a href="#envio">Información de envíos</a>
+            </div>
+            <div class="footer__columna">
+                <h3>Contacto</h3>
+                <p>
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    Perú
+                </p>
+                <p>Canales de atención próximamente.</p>
+            </div>
+        </div>
+        <div class="footer__inferior">
+            <p>© 2026 CLICKMARKET. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
